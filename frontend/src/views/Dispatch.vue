@@ -228,6 +228,7 @@ const cancelForm = ref({})
 const currentCancelId = ref(null)
 const detailVisible = ref(false)
 const detailData = ref(null)
+const detailOrderId = ref(null)
 
 const filteredList = computed(() => {
   if (!filterStatus.value) return list.value
@@ -322,7 +323,17 @@ async function load() {
   drivers.value = await listDrivers()
 }
 
+async function refreshDetail() {
+  if (!detailVisible.value || !detailOrderId.value) return
+  try {
+    detailData.value = await getDispatchDetail(detailOrderId.value)
+  } catch (e) {
+    // silent
+  }
+}
+
 async function openDetail(row) {
+  detailOrderId.value = row.id
   detailData.value = null
   detailVisible.value = true
   try {
@@ -342,6 +353,7 @@ async function submitCreate() {
   createVisible.value = false
   ElMessage.success('创建成功')
   await load()
+  await refreshDetail()
 }
 
 function openAssign(row) {
@@ -354,6 +366,7 @@ async function submitAssign() {
   assignVisible.value = false
   ElMessage.success('派车成功')
   await load()
+  await refreshDetail()
 }
 
 function openStart(row) {
@@ -366,6 +379,7 @@ async function submitStart() {
   startVisible.value = false
   ElMessage.success('出车成功')
   await load()
+  await refreshDetail()
 }
 
 function openComplete(row) {
@@ -378,6 +392,7 @@ async function submitComplete() {
   completeVisible.value = false
   ElMessage.success('还车成功')
   await load()
+  await refreshDetail()
 }
 
 function openCancel(row) {
@@ -390,6 +405,7 @@ async function submitCancel() {
   cancelVisible.value = false
   ElMessage.success('取消成功')
   await load()
+  await refreshDetail()
 }
 
 onMounted(load)
