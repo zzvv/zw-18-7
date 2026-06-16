@@ -4,6 +4,10 @@ export function listDispatch(params) {
   return request.get('/dispatch', { params })
 }
 
+export function getDispatchDetail(id) {
+  return request.get(`/dispatch/${id}`)
+}
+
 export function createDispatch(data) {
   return request.post('/dispatch', data)
 }
@@ -18,4 +22,8 @@ export function startDispatch(id, data) {
 
 export function completeDispatch(id, data) {
   return request.post(`/dispatch/${id}/complete`, data)
+}
+
+export function cancelDispatch(id, data) {
+  return request.post(`/dispatch/${id}/cancel`, data)
 }

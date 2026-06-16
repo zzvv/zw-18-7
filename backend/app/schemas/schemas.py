@@ -113,9 +113,27 @@ class DispatchOrderOut(BaseModel):
     parking_cost: Decimal
     status: str
     remark: Optional[str] = None
+    created_by: Optional[int] = None
+    assigned_by: Optional[int] = None
+    assigned_at: Optional[datetime] = None
+    started_by: Optional[int] = None
+    completed_by: Optional[int] = None
+    cancelled_by: Optional[int] = None
+    cancelled_at: Optional[datetime] = None
+    cancelled_reason: Optional[str] = None
     created_at: datetime
     vehicle: Optional[VehicleOut] = None
     driver: Optional[DriverOut] = None
+
+    class Config:
+        from_attributes = True
+
+class DispatchOrderDetailOut(DispatchOrderOut):
+    creator: Optional[UserOut] = None
+    assigner: Optional[UserOut] = None
+    starter: Optional[UserOut] = None
+    completer: Optional[UserOut] = None
+    canceller: Optional[UserOut] = None
 
     class Config:
         from_attributes = True
@@ -140,6 +158,9 @@ class DispatchComplete(BaseModel):
     fuel_cost: Decimal = Decimal("0")
     toll_cost: Decimal = Decimal("0")
     parking_cost: Decimal = Decimal("0")
+
+class DispatchCancel(BaseModel):
+    reason: Optional[str] = None
 
 class MaintenanceRecordOut(BaseModel):
     id: int

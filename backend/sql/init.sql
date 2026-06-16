@@ -67,9 +67,22 @@ CREATE TABLE IF NOT EXISTS dispatch_orders (
     parking_cost DECIMAL(10,2) DEFAULT 0,
     status ENUM('pending','assigned','in_progress','completed','cancelled') DEFAULT 'pending',
     remark TEXT,
+    created_by INT,
+    assigned_by INT,
+    assigned_at DATETIME,
+    started_by INT,
+    completed_by INT,
+    cancelled_by INT,
+    cancelled_at DATETIME,
+    cancelled_reason VARCHAR(500),
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (vehicle_id) REFERENCES vehicles(id),
-    FOREIGN KEY (driver_id) REFERENCES drivers(id)
+    FOREIGN KEY (driver_id) REFERENCES drivers(id),
+    FOREIGN KEY (created_by) REFERENCES users(id),
+    FOREIGN KEY (assigned_by) REFERENCES users(id),
+    FOREIGN KEY (started_by) REFERENCES users(id),
+    FOREIGN KEY (completed_by) REFERENCES users(id),
+    FOREIGN KEY (cancelled_by) REFERENCES users(id)
 );
 
 CREATE TABLE IF NOT EXISTS maintenance_records (

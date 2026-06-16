@@ -108,9 +108,22 @@ class DispatchOrder(Base):
     parking_cost = Column(DECIMAL(10, 2), default=0)
     status = Column(Enum(DispatchStatus), default=DispatchStatus.PENDING)
     remark = Column(Text)
+    created_by = Column(Integer, ForeignKey("users.id"))
+    assigned_by = Column(Integer, ForeignKey("users.id"))
+    assigned_at = Column(DateTime)
+    started_by = Column(Integer, ForeignKey("users.id"))
+    completed_by = Column(Integer, ForeignKey("users.id"))
+    cancelled_by = Column(Integer, ForeignKey("users.id"))
+    cancelled_at = Column(DateTime)
+    cancelled_reason = Column(String(500))
     created_at = Column(DateTime, server_default=func.now())
     vehicle = relationship("Vehicle")
     driver = relationship("Driver")
+    creator = relationship("User", foreign_keys=[created_by])
+    assigner = relationship("User", foreign_keys=[assigned_by])
+    starter = relationship("User", foreign_keys=[started_by])
+    completer = relationship("User", foreign_keys=[completed_by])
+    canceller = relationship("User", foreign_keys=[cancelled_by])
 
 class MaintenanceRecord(Base):
     __tablename__ = "maintenance_records"
